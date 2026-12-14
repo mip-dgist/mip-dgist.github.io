@@ -75,6 +75,11 @@
     border-radius: inherit;
   }
 
+  #pi .people-photo-frame[data-author="sunghoonyoon"] img {
+    transform: translateY(-10%) scale(1.11);
+    transform-origin: center top;
+  }
+
   .people-links {
     display: flex;
     align-items: center;
@@ -123,7 +128,7 @@
           {{ else }}
             {{ $image = printf "/media/authors/%s.jpg" .slug }}
           {{ end }}
-          <div class="people-photo-frame">
+          <div class="people-photo-frame" data-author="{{ .slug }}">
             <img src="{{ $image }}" alt="{{ .name.display }}" loading="lazy" decoding="async" onerror="this.src='/media/authors/me.jpg'">
           </div>
           <h3 class="text-lg font-semibold mb-1">{{ .name.display }}</h3>
