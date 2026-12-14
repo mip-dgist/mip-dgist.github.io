@@ -44,6 +44,10 @@
     margin-bottom: 0 !important;
   }
 
+  #pi .people-card[data-author="sunghoonyoon"] {
+    padding-top: 0.5rem;
+  }
+
   .people-card h3 {
     font-size: 1.125rem !important;
     line-height: 1.35;
@@ -76,8 +80,10 @@
   }
 
   #pi .people-photo-frame[data-author="sunghoonyoon"] img {
-    transform: translateY(-10%) scale(1.11);
+    transform: translateY(-10.25%) scale(1.11);
     transform-origin: center top;
+    /* Round the visible top corners at the frame edges after scaling. */
+    clip-path: inset(0.225% 4.955% 0 round 0.338rem 0.338rem 0 0);
   }
 
   .people-links {
@@ -120,7 +126,7 @@
     {{ end }}
   {{ end }}
   {{ range sort $filtered "order" }}
-      <div class="people-card h-full bg-white dark:bg-gray-800 rounded-lg shadow-md px-4 pt-0 pb-5">
+      <div class="people-card h-full bg-white dark:bg-gray-800 rounded-lg shadow-md px-4 pt-0 pb-5" data-author="{{ .slug }}">
         <div class="flex h-full flex-col items-center text-center">
           {{ $image := "" }}
           {{ if .image }}
